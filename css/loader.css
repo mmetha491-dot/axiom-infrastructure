@@ -1,0 +1,65 @@
+/* ==========================================================
+   AXIOM INFRASTRUCTURE — loader.css
+   Loading screen shown on first paint, refresh and page-to-page
+   navigation. Loaded first so it is styled before anything else.
+   Transform/opacity animations only (GPU, very light).
+   Hidden by: html.page-ready | html.loader-done
+   Safety net: CSS auto-hides after 8s even if every script fails.
+   ========================================================== */
+.page-veil {
+  position: fixed; inset: 0; z-index: 3100; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 38%, #14284a 0%, #0b1730 45%, #08111f 100%);
+  color: #fff; opacity: 1; visibility: visible;
+  animation: ldAutoHide 0.6s ease 8s forwards;
+}
+.page-veil::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.6;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(circle at center, #000 0%, transparent 70%); mask-image: radial-gradient(circle at center, #000 0%, transparent 70%);
+}
+.page-veil::after {
+  content: ""; position: absolute; width: 60vmin; height: 60vmin; border-radius: 50%; left: 50%; top: 50%; margin: -30vmin 0 0 -30vmin;
+  background: radial-gradient(circle, rgba(232,105,58,.16), rgba(92,200,190,.08) 45%, transparent 70%);
+  animation: ldGlow 3.2s ease-in-out infinite alternate;
+}
+.ld { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1.1rem; padding: 1.5rem; text-align: center; }
+.ld-ring { position: relative; width: 92px; height: 92px; display: grid; place-items: center; }
+.ld-ring::before, .ld-ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,.1); }
+.ld-ring::before { border-top-color: #e8693a; border-right-color: rgba(232,105,58,.35); animation: ldSpin 1.1s linear infinite; }
+.ld-ring::after { inset: 9px; border-bottom-color: #5cc8be; border-left-color: rgba(92,200,190,.3); animation: ldSpin 1.7s linear infinite reverse; }
+.ld-mark { width: 38px; height: 38px; animation: ldPulse 1.6s ease-in-out infinite; }
+.ld-mark path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linejoin: miter; }
+.ld-mark .acc { stroke: #e8693a; }
+.ld-name { font-family: "Archivo", "Arial Narrow", Arial, sans-serif; font-weight: 900; font-size: clamp(1.4rem, 5vw, 1.9rem); letter-spacing: 0.34em; padding-left: 0.34em; line-height: 1; }
+.ld-msg { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: clamp(.68rem, 2.4vw, .8rem); letter-spacing: .2em; text-transform: uppercase; color: #a7b1c2; margin: 0; }
+.ld-dots { display: inline-flex; gap: 3px; margin-left: 4px; }
+.ld-dots i { width: 4px; height: 4px; border-radius: 50%; background: #e8693a; animation: ldDot 1.1s ease-in-out infinite; }
+.ld-dots i:nth-child(2) { animation-delay: .15s; } .ld-dots i:nth-child(3) { animation-delay: .3s; }
+.ld-bar { width: min(220px, 56vw); height: 2px; background: rgba(255,255,255,.12); overflow: hidden; position: relative; }
+.ld-bar i { position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, #e8693a, #5cc8be); animation: ldBar 1.3s ease-in-out infinite; }
+
+/* Fade out when the page is ready (or the intro takes over) */
+html.page-ready .page-veil, html.loader-done .page-veil {
+  opacity: 0; visibility: hidden; pointer-events: none; animation: none;
+  transition: opacity .55s ease, visibility 0s linear .55s;
+}
+/* Fade in when navigating to another page */
+html.leaving .page-veil { opacity: 1; visibility: visible; pointer-events: all; animation: none; transition: opacity .35s ease, visibility 0s; }
+
+@keyframes ldSpin { to { transform: rotate(360deg); } }
+@keyframes ldPulse { 0%, 100% { opacity: .75; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes ldGlow { from { transform: scale(.9); opacity: .7; } to { transform: scale(1.1); opacity: 1; } }
+@keyframes ldDot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@keyframes ldBar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes ldAutoHide { to { opacity: 0; visibility: hidden; } }
+
+@media (max-width: 480px) { .ld-ring { width: 76px; height: 76px; } .ld-mark { width: 32px; height: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-veil::after, .ld-ring::before, .ld-ring::after, .ld-bar i { animation: none; }
+  .ld-bar i { width: 100%; opacity: .6; }
+  html.page-ready .page-veil, html.loader-done .page-veil { transition-duration: .01ms; }
+}
+
+/* Custom cursor stays hidden behind the loader */
+html:not(.loader-done) .cursor, html:not(.loader-done) .cursor-dot { display: none !important; }

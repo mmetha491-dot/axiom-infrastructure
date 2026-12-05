@@ -1,0 +1,153 @@
+/* ==========================================================
+   AXIOM INFRASTRUCTURE — backgrounds.css
+   Lightweight ambient backgrounds: blueprint grids, slowly
+   drifting colour meshes, floating outline shapes and lazy-loaded
+   photo backdrops. Everything animates via transform only
+   (GPU-composited), is paused off-screen (.fx-off, set in main.js)
+   and is switched off for prefers-reduced-motion.
+   Layers sit behind content: z-index -2 (mesh) / -1 (shapes).
+   ========================================================== */
+
+@keyframes fxDrift {
+  from { transform: translate3d(-4%, -3%, 0) scale(1); }
+  to   { transform: translate3d(4%, 3%, 0) scale(1.1); }
+}
+@keyframes fxFloat {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to   { transform: translate3d(0, -34px, 0) rotate(24deg); }
+}
+@keyframes fxSweep {
+  from { transform: translate3d(-12%, 0, 0); opacity: 0.55; }
+  to   { transform: translate3d(12%, 0, 0); opacity: 1; }
+}
+
+/* ---------- Shared: sections become their own stacking context ---------- */
+.bg-ink, .bg-ink-2, .bg-paper, .bg-stone, .site-footer {
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip;
+}
+.bg-ink::before, .bg-ink-2::before, .bg-paper::before, .bg-stone::before, .site-footer::before,
+.bg-ink::after, .bg-ink-2::after, .bg-paper::after, .bg-stone::after {
+  content: ""; position: absolute; pointer-events: none;
+}
+/* Moving colour mesh */
+.bg-ink::before, .bg-ink-2::before, .bg-paper::before, .bg-stone::before, .site-footer::before {
+  inset: -22%; z-index: -2; will-change: transform;
+  animation: fxDrift 32s ease-in-out infinite alternate;
+}
+/* Floating outline shape */
+.bg-ink::after, .bg-ink-2::after, .bg-paper::after, .bg-stone::after {
+  z-index: -1; width: clamp(160px, 24vw, 400px); aspect-ratio: 1; border-radius: 50%;
+  top: 6%; right: -5%; will-change: transform;
+  animation: fxFloat 22s ease-in-out infinite alternate;
+}
+main > :is(.bg-ink, .bg-ink-2, .bg-paper, .bg-stone):nth-child(even)::after { right: auto; left: -6%; top: auto; bottom: 8%; animation-duration: 27s; }
+.fx-off::before, .fx-off::after { animation-play-state: paused; }
+
+/* ---------- Dark sections ---------- */
+.bg-ink, .bg-ink-2, .site-footer {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.bg-ink::before, .bg-ink-2::before, .site-footer::before {
+  background:
+    radial-gradient(38% 34% at 18% 28%, rgba(232, 105, 58, 0.17), transparent 70%),
+    radial-gradient(36% 38% at 82% 18%, rgba(92, 200, 190, 0.14), transparent 70%),
+    radial-gradient(44% 38% at 62% 88%, rgba(70, 110, 190, 0.18), transparent 70%);
+}
+.bg-ink-2::before {
+  background:
+    radial-gradient(40% 36% at 80% 30%, rgba(232, 105, 58, 0.15), transparent 70%),
+    radial-gradient(36% 38% at 15% 75%, rgba(92, 200, 190, 0.15), transparent 70%),
+    radial-gradient(40% 36% at 55% 10%, rgba(70, 110, 190, 0.16), transparent 70%);
+}
+.bg-ink::after, .bg-ink-2::after {
+  border: 1px solid rgba(92, 200, 190, 0.22);
+  box-shadow: 0 0 0 26px transparent, 0 0 0 27px rgba(92, 200, 190, 0.12), 0 0 0 56px transparent, 0 0 0 57px rgba(232, 105, 58, 0.1);
+}
+
+/* ---------- Photo backdrops (lazy; set via data-bg in main.js) ---------- */
+.bg-ink.bg-ready, .bg-ink-2.bg-ready {
+  background-image:
+    linear-gradient(180deg, rgba(8, 17, 31, 0.92) 0%, rgba(8, 17, 31, 0.82) 50%, rgba(8, 17, 31, 0.94) 100%),
+    var(--bg-img, none),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, cover, 64px 64px, 64px 64px;
+  background-position: 0 0, center, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+
+/* ---------- Light sections ---------- */
+.bg-paper, .bg-stone {
+  background-image:
+    linear-gradient(rgba(8, 17, 31, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 17, 31, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.bg-paper::before {
+  background:
+    radial-gradient(34% 32% at 12% 20%, rgba(232, 105, 58, 0.10), transparent 70%),
+    radial-gradient(34% 36% at 88% 70%, rgba(92, 200, 190, 0.13), transparent 70%);
+}
+.bg-stone::before {
+  background:
+    radial-gradient(36% 34% at 85% 18%, rgba(232, 105, 58, 0.12), transparent 70%),
+    radial-gradient(34% 36% at 10% 80%, rgba(70, 110, 190, 0.10), transparent 70%);
+  animation-duration: 38s;
+}
+.bg-paper::after { border: 1px solid rgba(232, 105, 58, 0.25); box-shadow: 0 0 0 26px transparent, 0 0 0 27px rgba(232, 105, 58, 0.13), 0 0 0 56px transparent, 0 0 0 57px rgba(92, 200, 190, 0.14); }
+.bg-stone::after { border: 1px solid rgba(8, 17, 31, 0.16); border-radius: 0; width: clamp(120px, 16vw, 260px); box-shadow: 0 0 0 22px transparent, 0 0 0 23px rgba(232, 105, 58, 0.18); animation-name: fxFloat; }
+/* Reading comfort: keep tight text blocks on top of the pattern */
+.bg-paper .container, .bg-stone .container, .bg-ink .container, .bg-ink-2 .container { position: relative; }
+
+/* ---------- Footer ---------- */
+.site-footer::before { opacity: 0.9; }
+
+/* ---------- Photo CTA bands: slow light sweep over the image ---------- */
+.cta-band::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 20%, rgba(232, 105, 58, 0.16) 45%, rgba(92, 200, 190, 0.12) 60%, transparent 80%);
+  animation: fxSweep 14s ease-in-out infinite alternate; will-change: transform;
+}
+.cta-band.fx-off::after { animation-play-state: paused; }
+
+/* ---------- Page heroes / hero: soft drifting light ---------- */
+.hero-grid::after, .page-hero .hero-grid::after {
+  content: ""; position: absolute; inset: -20%;
+  background: radial-gradient(30% 30% at 75% 35%, rgba(232, 105, 58, 0.16), transparent 70%), radial-gradient(28% 30% at 20% 75%, rgba(92, 200, 190, 0.10), transparent 70%);
+  animation: fxDrift 26s ease-in-out infinite alternate; will-change: transform;
+}
+
+/* ---------- Containers (cards / panels) ---------- */
+.step-panel { background-image: linear-gradient(140deg, rgba(92, 200, 190, 0.08), transparent 45%), linear-gradient(320deg, rgba(232, 105, 58, 0.09), transparent 50%); }
+.stats-grid li { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 60%); }
+.value-card { background-image: linear-gradient(150deg, #fff 0%, var(--paper) 55%, #f0ebdf 100%); }
+.value-card:hover { background-image: linear-gradient(150deg, #fff 0%, #fff6f0 100%); }
+.why-item { background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(238, 234, 225, 0) 60%); }
+.form-shell { background-image: linear-gradient(180deg, rgba(232, 105, 58, 0.05), transparent 160px), linear-gradient(rgba(8, 17, 31, 0.025) 1px, transparent 1px); background-size: auto, 100% 36px; }
+.c-card { background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.65), transparent 70%); }
+.hours { background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.6), transparent 70%); }
+.article { background-image: linear-gradient(180deg, #fff, var(--paper)); }
+.svc-body { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent); }
+.map-wrap { background-image: linear-gradient(rgba(92, 200, 190, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(92, 200, 190, 0.05) 1px, transparent 1px); background-size: 40px 40px; }
+.tl-card { background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 60%); }
+
+/* ---------- Small screens: calmer, cheaper ---------- */
+@media (max-width: 768px) {
+  .bg-ink::before, .bg-ink-2::before, .bg-paper::before, .bg-stone::before, .site-footer::before { inset: -12%; animation-duration: 40s; }
+  .bg-ink::after, .bg-ink-2::after, .bg-paper::after, .bg-stone::after { width: 150px; opacity: 0.8; animation: none; }
+  .hero-grid::after { animation: none; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bg-ink::before, .bg-ink-2::before, .bg-paper::before, .bg-stone::before, .site-footer::before,
+  .bg-ink::after, .bg-ink-2::after, .bg-paper::after, .bg-stone::after,
+  .cta-band::after, .hero-grid::after { animation: none !important; }
+}
+html.reduce-motion .bg-ink::before, html.reduce-motion .bg-ink-2::before, html.reduce-motion .bg-paper::before, html.reduce-motion .bg-stone::before,
+html.reduce-motion .bg-ink::after, html.reduce-motion .bg-ink-2::after, html.reduce-motion .bg-paper::after, html.reduce-motion .bg-stone::after,
+html.reduce-motion .cta-band::after { animation: none; }
+.stats::after { opacity: 0.45; }
