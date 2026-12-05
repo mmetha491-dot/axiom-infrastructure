@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-page="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AXIOM Infrastructure | Building Beyond Boundaries</title>
+  <meta name="description" content="AXIOM Infrastructure is a fictional civil engineering and infrastructure company. Explore structural engineering, bridges, highways, buildings and sustainable engineering concepts.">
+  <meta name="theme-color" content="#08111f">
+  <meta property="og:title" content="AXIOM Infrastructure | Building Beyond Boundaries">
+  <meta property="og:description" content="Engineering the future. Building what lasts. A demonstration corporate website.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=70" fetchpriority="high">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/backgrounds.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      var seen = false, reduce = false;
+      try { seen = !!sessionStorage.getItem('axiomIntro'); } catch (e) {}
+      try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      if (d.getAttribute('data-page') === 'home' && !seen && !reduce) { d.classList.add('intro-active'); }
+      else { d.classList.add('intro-done'); }
+    })(document.documentElement);
+  </script>
+  <noscript><style>.page-veil{display:none!important}</style></noscript>
+  <script>setTimeout(function(){var d=document.documentElement;d.classList.add('page-ready','loader-done','hero-go');if(d.classList.contains('intro-active')){d.classList.remove('intro-active');d.classList.add('intro-done')}},9000)</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ===== Launch experience ===== -->
+  <div class="intro" id="intro" role="presentation">
+    <div class="intro-blueprint"></div>
+    <div class="intro-inner">
+      <svg class="intro-draw" viewBox="0 0 520 170" aria-hidden="true">
+        <line class="dim" x1="10" y1="160" x2="510" y2="160"></line>
+        <path class="d" d="M30 150 V80 M80 150 V60 M440 150 V60 M490 150 V80"></path>
+        <path class="d acc" d="M30 80 Q260 -30 490 80"></path>
+        <path class="d" d="M30 80 H490"></path>
+        <path class="d" d="M80 60 Q260 -45 440 60"></path>
+        <path class="d" d="M130 55 V80 M180 40 V80 M230 33 V80 M290 33 V80 M340 40 V80 M390 55 V80"></path>
+        <path class="d" d="M10 150 H510"></path>
+      </svg>
+      <div class="intro-name" aria-label="AXIOM"><span>A</span><span>X</span><span>I</span><span>O</span><span>M</span></div>
+      <p class="intro-tag">Building Beyond Boundaries</p>
+      <div class="intro-bar"><i></i></div>
+    </div>
+    <button class="intro-skip" type="button" id="introSkip">Skip intro</button>
+    <div class="intro-count" id="introCount" aria-hidden="true">000</div>
+    <div class="intro-panel top"></div><div class="intro-panel bot"></div>
+  </div>
+  <div class="page-veil" role="status" aria-live="polite">
+    <div class="ld">
+      <div class="ld-ring"><svg class="ld-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 L20 4 L36 36"/><path class="acc" d="M11 24 H29"/></svg></div>
+      <div class="ld-name" aria-hidden="true">AXIOM</div>
+      <p class="ld-msg">Preparing your experience<span class="ld-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+      <div class="ld-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+
+  <div id="site-header">
+    <noscript><nav style="position:relative;z-index:5;background:#08111f;padding:1rem;display:flex;gap:1rem;flex-wrap:wrap"><a href="index.html" style="color:#fff">Home</a><a href="about.html" style="color:#fff">About</a><a href="services.html" style="color:#fff">Services</a><a href="projects.html" style="color:#fff">Projects</a><a href="contact.html" style="color:#fff">Contact</a></nav></noscript>
+  </div>
+
+  <main id="main">
+
+    <!-- ===== 1. Cinematic hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=70" alt="Glass skyscrapers rising into the sky, photographed from street level" width="1920" height="1280" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow hero-eyebrow">AXIOM Infrastructure &nbsp;/&nbsp; Civil &amp; Structural Engineering</p>
+        <h1 class="display h-xl hero-title" id="hero-title" data-split>Engineering the future. Building what lasts.</h1>
+        <div class="hero-lower">
+          <p class="lead hero-lead">We transform ambitious ideas into enduring infrastructure through precision, innovation and engineering excellence.</p>
+          <div class="hero-actions">
+            <a class="btn magnetic" href="projects.html"><span>Explore Our Projects</span><span class="arrow" data-icon="arrow-right"></span></a>
+            <a class="btn btn--ghost magnetic" href="services.html"><span>Discover Our Expertise</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="container hero-foot">
+        <div class="hero-project">
+          <span class="hp-label">Featured concept</span>
+          <strong>Vertex Commercial Tower</strong>
+          <span>Bengaluru, Karnataka &middot; 2025 &middot; Illustrative</span>
+        </div>
+        <a class="scroll-ind" href="#stats" aria-label="Scroll to content"><span class="scroll-line"><i></i></span><span>Scroll</span></a>
+      </div>
+    </section>
+
+    <!-- ===== 2. Statistics ===== -->
+    <section class="stats bg-ink" data-bg="https://images.unsplash.com/photo-1477959858617?auto=format&fit=crop&w=1400&q=45" id="stats" aria-label="Company statistics">
+      <div class="container">
+        <ul class="stats-grid" data-stagger>
+          <li><span class="stat-num"><b data-count="15">0</b><em>+</em></span><span class="stat-label">Years of Experience</span></li>
+          <li><span class="stat-num"><b data-count="120">0</b><em>+</em></span><span class="stat-label">Projects Delivered</span></li>
+          <li><span class="stat-num"><b data-count="35">0</b><em>+</em></span><span class="stat-label">Engineering Experts</span></li>
+          <li><span class="stat-num"><b data-count="18">0</b><em>+</em></span><span class="stat-label">Cities Reached</span></li>
+        </ul>
+        <p class="stats-note"><span class="tag-note">Fictional illustrative statistics &mdash; demonstration content</span></p>
+      </div>
+    </section>
+
+    <!-- ===== 3. About AXIOM ===== -->
+    <section class="section bg-paper about-home" id="about-axiom">
+      <div class="container about-home-grid">
+        <div class="ah-media">
+          <figure class="clip-img ah-main" data-clip>
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=70" data-parallax="0.12" alt="Construction engineers and workers on a large building site wearing safety helmets" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <figure class="clip-img ah-inset" data-clip>
+            <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=700&q=70" alt="Architects reviewing technical drawings together at a desk" width="700" height="800" loading="lazy" decoding="async">
+          </figure>
+          <div class="ah-badge" data-reveal="fade"><span class="display">15+</span><small>years of engineering thinking</small></div>
+        </div>
+        <div class="ah-copy">
+          <p class="eyebrow" data-reveal>About AXIOM</p>
+          <h2 class="display h-lg" data-split>We don't just build structures. We build legacies.</h2>
+          <div class="prose" data-reveal>
+            <p>AXIOM Infrastructure was imagined around a simple conviction: the structures a society depends on should be engineered as carefully as they are celebrated. From long-span bridges to commercial towers and regional highways, every project we take on starts with the people who will use it and the decades it is expected to serve.</p>
+            <p>Our philosophy joins rigorous analysis with practical site experience. Engineers, planners and site teams work in one coordinated workflow, so design intent is never lost between drawing board and construction. Quality gates, independent design checks and transparent reporting are built into each stage rather than added at the end.</p>
+            <p>The result is infrastructure that performs on day one, remains dependable over its lifetime and leaves a positive mark on the communities it connects.</p>
+          </div>
+          <ul class="mini-points" data-stagger>
+            <li><span data-icon="ruler"></span>Precision-led design</li>
+            <li><span data-icon="shield"></span>Quality gates at every stage</li>
+            <li><span data-icon="leaf"></span>Long-term, responsible thinking</li>
+          </ul>
+          <a class="link-arrow" href="about.html" data-reveal>Read our story <span class="ico-wrap" data-icon="arrow-up-right"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. Services (horizontal) ===== -->
+    <section class="hs bg-ink-2" id="services-home" aria-labelledby="svc-title">
+      <div class="hs-pin">
+        <div class="hs-head container">
+          <div>
+            <p class="eyebrow" data-reveal>Our Services</p>
+            <h2 class="display h-lg" id="svc-title" data-split>Six disciplines. One coordinated team.</h2>
+          </div>
+          <div class="hs-meta"><span class="hs-hint">Scroll or drag &rarr;</span><span class="hs-bar"><i></i></span></div>
+        </div>
+        <div class="hs-viewport">
+          <div class="hs-track">
+            <article class="svc-card">
+              <a href="services.html#structural" class="svc-link" aria-label="Structural Engineering — view service details">
+                <div class="svc-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=70" alt="Steel framework and cranes at a structural construction site" width="900" height="1100" loading="lazy" decoding="async"></div>
+                <div class="svc-body"><span class="svc-no">01</span><h3 class="display h-sm">Structural Engineering</h3><p>Safe, efficient structural systems in concrete and steel, shaped around architectural intent.</p><span class="svc-arrow" data-icon="arrow-right"></span></div>
+              </a>
+            </article>
+            <article class="svc-card">
+              <a href="services.html#infrastructure" class="svc-link" aria-label="Infrastructure Development — view service details">
+                <div class="svc-img"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=70" alt="Heavy construction machinery moving earth at an infrastructure site" width="900" height="1100" loading="lazy" decoding="async"></div>
+                <div class="svc-body"><span class="svc-no">02</span><h3 class="display h-sm">Infrastructure Development</h3><p>Planning, site development and utility coordination for essential public and private works.</p><span class="svc-arrow" data-icon="arrow-right"></span></div>
+              </a>
+            </article>
+            <article class="svc-card">
+              <a href="services.html#highways-bridges" class="svc-link" aria-label="Highway and Bridge Construction — view service details">
+                <div class="svc-img"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=70" alt="Multi-lane urban highway interchange seen from above at dusk" width="900" height="1100" loading="lazy" decoding="async"></div>
+                <div class="svc-body"><span class="svc-no">03</span><h3 class="display h-sm">Highway &amp; Bridge Construction</h3><p>Durable transport corridors and long-span crossings that keep people and goods moving.</p><span class="svc-arrow" data-icon="arrow-right"></span></div>
+              </a>
+            </article>
+            <article class="svc-card">
+              <a href="services.html#buildings" class="svc-link" aria-label="Building Construction — view service details">
+                <div class="svc-img"><img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=900&q=70" alt="Modern commercial building with a glass and concrete facade" width="900" height="1100" loading="lazy" decoding="async"></div>
+                <div class="svc-body"><span class="svc-no">04</span><h3 class="display h-sm">Building Construction</h3><p>Commercial, industrial and residential buildings delivered with practical design and quality control.</p><span class="svc-arrow" data-icon="arrow-right"></span></div>
+              </a>
+            </article>
+            <article class="svc-card">
+              <a href="services.html#project-management" class="svc-link" aria-label="Project Management — view service details">
+                <div class="svc-img"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70" alt="Project team collaborating around a table with plans and laptops" width="900" height="1100" loading="lazy" decoding="async"></div>
+                <div class="svc-body"><span class="svc-no">05</span><h3 class="display h-sm">Project Management</h3><p>Schedule, cost and quality coordination that brings teams, timelines and resources together.</p><span class="svc-arrow" data-icon="arrow-right"></span></div>
+              </a>
+            </article>
+            <article class="svc-card">
+              <a href="services.html#sustainable" class="svc-link" aria-label="Sustainable Engineering — view service details">
+                <div class="svc-img"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=70" alt="Rows of solar panels under a clear sky" width="900" height="1100" loading="lazy" decoding="async"></div>
+                <div class="svc-body"><span class="svc-no">06</span><h3 class="display h-sm">Sustainable Engineering</h3><p>Resource-efficient design and responsible materials for infrastructure built to last.</p><span class="svc-arrow" data-icon="arrow-right"></span></div>
+              </a>
+            </article>
+            <a class="svc-end" href="services.html"><span class="display h-md">All services</span><span class="svc-end-ico" data-icon="arrow-up-right"></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Featured projects ===== -->
+    <section class="section bg-paper" id="featured" aria-labelledby="fp-title">
+      <div class="container">
+        <div class="section-head split">
+          <div><p class="eyebrow" data-reveal>Featured Projects</p><h2 class="display h-lg" id="fp-title" data-split>Engineering ambition, made visible.</h2></div>
+          <div><p class="lead" data-reveal>Four illustrative concepts that show how we think about scale, structure and place. Hover or tap a panel to explore.</p><p data-reveal style="margin-top:1rem"><span class="tag-note">Conceptual projects &mdash; not real client work</span></p></div>
+        </div>
+        <div class="fpanels" id="fpanels">
+          <article class="fp active" tabindex="0" aria-label="Horizon International Bridge">
+            <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&w=1400&q=70" alt="Long-span bridge crossing a wide stretch of water" width="1400" height="1000" loading="lazy" decoding="async">
+            <div class="fp-shade"></div>
+            <div class="fp-collapsed"><span class="fp-no">01</span><span class="fp-vert">Horizon International Bridge</span></div>
+            <div class="fp-info">
+              <p class="fp-meta"><span>Infrastructure</span><span>Chennai, Tamil Nadu</span><span>2024</span></p>
+              <h3 class="display h-md">Horizon International Bridge</h3>
+              <p>A conceptual long-span bridge development showcasing modern structural engineering, transport connectivity and integrated infrastructure planning.</p>
+              <a class="link-arrow" href="projects.html?open=horizon-bridge">View project <span data-icon="arrow-up-right"></span></a>
+            </div>
+          </article>
+          <article class="fp" tabindex="0" aria-label="Vertex Commercial Tower">
+            <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=1400&q=70" alt="Tall glass commercial tower viewed from below against the sky" width="1400" height="1000" loading="lazy" decoding="async">
+            <div class="fp-shade"></div>
+            <div class="fp-collapsed"><span class="fp-no">02</span><span class="fp-vert">Vertex Commercial Tower</span></div>
+            <div class="fp-info">
+              <p class="fp-meta"><span>Commercial</span><span>Bengaluru, Karnataka</span><span>2025</span></p>
+              <h3 class="display h-md">Vertex Commercial Tower</h3>
+              <p>A conceptual high-rise commercial development focused on efficient structural systems, contemporary architecture and functional business spaces.</p>
+              <a class="link-arrow" href="projects.html?open=vertex-tower">View project <span data-icon="arrow-up-right"></span></a>
+            </div>
+          </article>
+          <article class="fp" tabindex="0" aria-label="Greenway Express Highway">
+            <img src="https://images.unsplash.com/photo-1473445730015-841f29a9490b?auto=format&fit=crop&w=1400&q=70" alt="Aerial view of a highway curving through green landscape" width="1400" height="1000" loading="lazy" decoding="async">
+            <div class="fp-shade"></div>
+            <div class="fp-collapsed"><span class="fp-no">03</span><span class="fp-vert">Greenway Express Highway</span></div>
+            <div class="fp-info">
+              <p class="fp-meta"><span>Infrastructure</span><span>Coimbatore, Tamil Nadu</span><span>2025</span></p>
+              <h3 class="display h-md">Greenway Express Highway</h3>
+              <p>A conceptual highway infrastructure development focused on improved regional connectivity, road planning and integrated drainage systems.</p>
+              <a class="link-arrow" href="projects.html?open=greenway-highway">View project <span data-icon="arrow-up-right"></span></a>
+            </div>
+          </article>
+          <article class="fp" tabindex="0" aria-label="Meridian Industrial Complex">
+            <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1400&q=70" alt="Large industrial facility with steel structures and storage tanks" width="1400" height="1000" loading="lazy" decoding="async">
+            <div class="fp-shade"></div>
+            <div class="fp-collapsed"><span class="fp-no">04</span><span class="fp-vert">Meridian Industrial Complex</span></div>
+            <div class="fp-info">
+              <p class="fp-meta"><span>Industrial</span><span>Hyderabad, Telangana</span><span>2023</span></p>
+              <h3 class="display h-md">Meridian Industrial Complex</h3>
+              <p>A conceptual industrial facility designed around functional layouts, structural efficiency and coordinated construction planning.</p>
+              <a class="link-arrow" href="projects.html?open=meridian-industrial">View project <span data-icon="arrow-up-right"></span></a>
+            </div>
+          </article>
+        </div>
+        <p class="center-cta" data-reveal><a class="btn btn--dark magnetic" href="projects.html"><span>View Full Portfolio</span><span class="arrow" data-icon="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- ===== 6. Engineering approach ===== -->
+    <section class="section bg-ink approach" data-bg="https://images.unsplash.com/photo-1504307651254?auto=format&fit=crop&w=1400&q=45" id="approach" aria-labelledby="ap-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Engineering Approach</p>
+          <h2 class="display h-lg" id="ap-title" data-split>Four steps from first idea to final handover.</h2>
+        </div>
+        <div class="steps">
+          <div class="steps-nav" role="tablist" aria-label="Engineering approach steps">
+            <button class="step-tab active" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-step="0"><span class="st-no">01</span><span class="st-name">Understand</span><span class="st-ico" data-icon="eye"></span></button>
+            <button class="step-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-step="1" tabindex="-1"><span class="st-no">02</span><span class="st-name">Plan</span><span class="st-ico" data-icon="compass"></span></button>
+            <button class="step-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-step="2" tabindex="-1"><span class="st-no">03</span><span class="st-name">Engineer</span><span class="st-ico" data-icon="ruler"></span></button>
+            <button class="step-tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-step="3" tabindex="-1"><span class="st-no">04</span><span class="st-name">Deliver</span><span class="st-ico" data-icon="flag"></span></button>
+            <span class="steps-line" aria-hidden="true"><i></i></span>
+          </div>
+          <div class="steps-panels">
+            <div class="step-panel active" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+              <div class="sp-icon" data-icon="eye"></div>
+              <h3 class="display h-md">Understand</h3>
+              <p>Every project begins with listening. We study the brief, the site, the users and the constraints &mdash; geotechnical, regulatory, environmental and commercial &mdash; so the engineering solution answers the real problem rather than an assumed one.</p>
+              <ul class="check-list"><li><span data-icon="check"></span>Brief and stakeholder workshops</li><li><span data-icon="check"></span>Site and ground-condition review</li><li><span data-icon="check"></span>Risk and feasibility screening</li></ul>
+            </div>
+            <div class="step-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+              <div class="sp-icon" data-icon="compass"></div>
+              <h3 class="display h-md">Plan</h3>
+              <p>We translate insight into a clear roadmap: design options, programme, budget envelope and construction strategy. Decisions are documented and tested early, when changes are cheapest and have the greatest effect.</p>
+              <ul class="check-list"><li><span data-icon="check"></span>Concept options and trade-off analysis</li><li><span data-icon="check"></span>Programme and cost planning</li><li><span data-icon="check"></span>Procurement and logistics strategy</li></ul>
+            </div>
+            <div class="step-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+              <div class="sp-icon" data-icon="ruler"></div>
+              <h3 class="display h-md">Engineer</h3>
+              <p>Detailed analysis, modelling and design turn the plan into buildable information. Independent checks, coordinated drawings and clear technical documentation keep every discipline aligned and every assumption traceable.</p>
+              <ul class="check-list"><li><span data-icon="check"></span>Structural and civil analysis</li><li><span data-icon="check"></span>Coordinated multidiscipline models</li><li><span data-icon="check"></span>Independent design review</li></ul>
+            </div>
+            <div class="step-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+              <div class="sp-icon" data-icon="flag"></div>
+              <h3 class="display h-md">Deliver</h3>
+              <p>On site, our teams supervise quality, safety and progress with transparent reporting. We stay accountable through commissioning and handover, leaving the client with a structure &mdash; and the documentation &mdash; ready for decades of use.</p>
+              <ul class="check-list"><li><span data-icon="check"></span>Site supervision and quality assurance</li><li><span data-icon="check"></span>Safety-first execution</li><li><span data-icon="check"></span>Handover and as-built records</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. Why choose us ===== -->
+    <section class="section bg-stone why" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head split">
+          <div><p class="eyebrow" data-reveal>Why Choose Us</p><h2 class="display h-lg" id="why-title" data-split>Standards you can build on.</h2></div>
+          <p class="lead" data-reveal>Four commitments shape how we work, how we make decisions and how we measure success on every project.</p>
+        </div>
+        <div class="why-grid" data-stagger>
+          <article class="why-item"><span class="why-no">01</span><span class="why-ico" data-icon="ruler"></span><h3 class="display h-sm">Engineering Precision</h3><p>Rigorous analysis, checked calculations and coordinated drawings reduce uncertainty and keep construction on track.</p></article>
+          <article class="why-item"><span class="why-no">02</span><span class="why-ico" data-icon="bulb"></span><h3 class="display h-sm">Innovative Solutions</h3><p>Digital modelling and fresh thinking help us find efficient structural and construction solutions to complex problems.</p></article>
+          <article class="why-item"><span class="why-no">03</span><span class="why-ico" data-icon="shield"></span><h3 class="display h-sm">Safety First</h3><p>Safety is designed in and enforced on site. Every decision is tested against the wellbeing of people who build and use our work.</p></article>
+          <article class="why-item"><span class="why-no">04</span><span class="why-ico" data-icon="leaf"></span><h3 class="display h-sm">Sustainable Development</h3><p>Efficient materials, durable detailing and water-wise planning reduce impact and extend the life of every asset.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. Sustainability ===== -->
+    <section class="sustain" id="sustainability" aria-labelledby="su-title">
+      <div class="sustain-bg"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=70" data-parallax="0.18" alt="Misty evergreen forest at sunrise" width="1920" height="1280" loading="lazy" decoding="async"></div>
+      <div class="sustain-shade"></div>
+      <div class="container sustain-inner on-dark">
+        <div class="sustain-copy">
+          <p class="eyebrow" data-reveal>Sustainability</p>
+          <h2 class="display h-lg" id="su-title" data-split>Responsible engineering for generations, not just years.</h2>
+          <p class="lead" data-reveal>Long-lasting infrastructure is the most sustainable infrastructure. We pair durable design with efficient materials, water-wise planning and low-carbon thinking, so every project respects the place it serves.</p>
+          <a class="btn btn--ghost magnetic" href="services.html#sustainable" data-reveal><span>Sustainable Engineering</span><span class="arrow" data-icon="arrow-right"></span></a>
+        </div>
+        <ul class="sustain-points" data-stagger>
+          <li><span data-icon="layers"></span><div><h3>Design for durability</h3><p>Robust detailing that extends service life and reduces rebuilds.</p></div></li>
+          <li><span data-icon="leaf"></span><div><h3>Material efficiency</h3><p>Optimised structures that use only the material they need.</p></div></li>
+          <li><span data-icon="drop"></span><div><h3>Water-wise planning</h3><p>Drainage and harvesting strategies for resilient sites.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 9. Testimonials ===== -->
+    <section class="section bg-paper testi" id="testimonials" aria-labelledby="te-title">
+      <div class="container">
+        <div class="section-head split">
+          <div><p class="eyebrow" data-reveal>Client Voices</p><h2 class="display h-lg" id="te-title" data-split>What partners say about working with us.</h2></div>
+          <p data-reveal><span class="tag-note">Illustrative sample testimonials &mdash; fictional people and companies</span></p>
+        </div>
+        <div class="slider" id="testiSlider" aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="slider-viewport">
+            <div class="slider-track">
+              <figure class="slide active" aria-roledescription="slide" aria-label="1 of 3">
+                <span class="q-mark" aria-hidden="true">&ldquo;</span>
+                <blockquote>AXIOM brought clarity to a very complicated corridor project. Their engineers explained every trade-off in plain language, and the coordination between design and site was the most disciplined we have experienced.</blockquote>
+                <figcaption><span class="avatar">RN</span><span><strong>Rohan Nair</strong><small>Director of Infrastructure, Meridian Urban Development (sample)</small></span></figcaption>
+              </figure>
+              <figure class="slide" aria-roledescription="slide" aria-label="2 of 3">
+                <span class="q-mark" aria-hidden="true">&ldquo;</span>
+                <blockquote>From the first structural concept to final handover, the team stayed rigorous and responsive. Their value engineering saved material without compromising safety or the architectural vision.</blockquote>
+                <figcaption><span class="avatar">AK</span><span><strong>Ananya Krishnan</strong><small>Head of Projects, Crestline Realty Group (sample)</small></span></figcaption>
+              </figure>
+              <figure class="slide" aria-roledescription="slide" aria-label="3 of 3">
+                <span class="q-mark" aria-hidden="true">&ldquo;</span>
+                <blockquote>Safety, reporting and communication were exceptional. We always knew where the project stood, what the risks were and what the next decision needed to be. That transparency built real trust.</blockquote>
+                <figcaption><span class="avatar">VM</span><span><strong>Vikram Menon</strong><small>Operations Lead, Northgate Logistics Park (sample)</small></span></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="slider-ctrl">
+            <div class="dots" role="tablist" aria-label="Choose testimonial"></div>
+            <div class="arrows">
+              <button class="round-btn" type="button" data-dir="-1" aria-label="Previous testimonial"><span data-icon="chevron-left"></span></button>
+              <button class="round-btn" type="button" data-dir="1" aria-label="Next testimonial"><span data-icon="chevron-right"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 10. Insights ===== -->
+    <section class="section bg-stone insights" id="insights" aria-labelledby="in-title">
+      <div class="container">
+        <div class="section-head split">
+          <div><p class="eyebrow" data-reveal>Engineering Insights</p><h2 class="display h-lg" id="in-title" data-split>Ideas shaping the built world.</h2></div>
+          <p class="lead" data-reveal>Short reads on the themes that guide our engineering thinking. Select &ldquo;Read preview&rdquo; to expand each article.</p>
+        </div>
+        <div class="articles" data-stagger>
+          <article class="article art-lead">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=70" alt="Wind turbines and solar fields representing sustainable infrastructure" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <div class="art-body">
+              <p class="art-meta">Sustainability &middot; 6 min read</p>
+              <h3 class="display h-sm">The Future of Sustainable Infrastructure</h3>
+              <p>Tomorrow&rsquo;s infrastructure will be judged on lifetime performance. Durability, adaptable design and efficient materials are becoming the real measures of value.</p>
+              <div class="art-more" hidden><p>Lifecycle thinking asks how a bridge, road or building will behave over fifty or a hundred years &mdash; not just on opening day. That means detailing for durability, planning for maintenance access and choosing materials with the lowest practical lifetime impact.</p><p>It also means designing for change: structures that can be strengthened, re-purposed or extended avoid needless demolition, which is often the most carbon-intensive step of all.</p></div>
+              <button class="link-arrow" type="button" data-expand aria-expanded="false"><span class="lbl">Read preview</span> <span data-icon="arrow-down"></span></button>
+            </div>
+          </article>
+          <article class="article">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=70" alt="Geometric view of modern high-rise architecture" width="900" height="650" loading="lazy" decoding="async"></div>
+            <div class="art-body">
+              <p class="art-meta">Structures &middot; 5 min read</p>
+              <h3 class="display h-sm">How Modern Structural Engineering Shapes Cities</h3>
+              <p>Slender towers, long spans and open floor plates are possible because of advances in analysis and construction.</p>
+              <div class="art-more" hidden><p>Digital structural models let engineers test thousands of load scenarios, refining form until every element earns its place. Collaboration with architects turns structure into part of the design language rather than something hidden behind it.</p></div>
+              <button class="link-arrow" type="button" data-expand aria-expanded="false"><span class="lbl">Read preview</span> <span data-icon="arrow-down"></span></button>
+            </div>
+          </article>
+          <article class="article">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=70" alt="City skyline and roads at night with light trails" width="900" height="650" loading="lazy" decoding="async"></div>
+            <div class="art-body">
+              <p class="art-meta">Transport &middot; 4 min read</p>
+              <h3 class="display h-sm">Building Safer and Smarter Transport Networks</h3>
+              <p>Safer corridors begin with thoughtful geometry, drainage and pavement design long before any sensors are installed.</p>
+              <div class="art-more" hidden><p>Good road safety is largely engineered in: clear sight lines, forgiving roadsides and effective drainage prevent incidents before they happen. Smart monitoring then adds a second layer, helping operators spot wear and respond early.</p></div>
+              <button class="link-arrow" type="button" data-expand aria-expanded="false"><span class="lbl">Read preview</span> <span data-icon="arrow-down"></span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 11. Final CTA ===== -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=70" data-parallax="0.15" alt="Dense modern skyline with towers at golden hour" width="1920" height="1280" loading="lazy" decoding="async">
+      <div class="cta-shade"></div>
+      <div class="container cta-inner on-dark">
+        <p class="eyebrow" data-reveal>Start a project</p>
+        <h2 class="display h-xl" id="cta-title" data-split>Let's build something that matters.</h2>
+        <a class="btn magnetic" href="contact.html" data-reveal><span>Start a Conversation</span><span class="arrow" data-icon="arrow-right"></span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <button class="fab-top" type="button" aria-label="Back to top"><span data-icon="arrow-up"></span></button>
+
+  <script src="js/main.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
